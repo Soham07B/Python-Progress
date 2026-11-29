@@ -13,3 +13,15 @@ print(result)
 
 def calculate_average(numbers):
     return sum(numbers) / len(numbers)
+
+def divide_numbers(a, b):
+    try:
+        result = a / b
+        return result
+
+    except ZeroDivisionError:
+        print("Cannot divide by zero")
+
+
+print(divide_numbers(10, 2))
+print(divide_numbers(10, 0))
