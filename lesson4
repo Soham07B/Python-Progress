@@ -1,0 +1,5 @@
+product = Product("Laptop", 1000)
+
+product.apply_discount(10)
+
+print(product.get_final_price())
