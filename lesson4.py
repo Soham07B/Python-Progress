@@ -1,18 +1,60 @@
-class Product:
+from fastapi import FastAPI
+from pydantic import BaseModel
 
-    def __init__(self, name, price):
-        self.name = name
-        self.price = price
-        self.discount = 0
+app = FastAPI()
 
-    def apply_discount(self, percentage):
-        self.discount=percentage
+class TaskCreate(BaseModel):
+    title: str
+    completed: bool = False
 
-    def get_final_price(self):
-        return self.price * (1 - self.discount / 100)
-        
-product = Product("Laptop", 1000)
+tasks = [
+    {
+        "id": 1,
+        "title": "Learn Python",
+        "completed": True
+    },
+    {
+        "id": 2,
+        "title": "Learn FastAPI",
+        "completed": False
+    },
+    {
+        "id": 3,
+        "title": "Build Task Manager",
+        "completed": False
+    },
+    {
+        "id":4,
+        "title": "Learn german",
+        "completed": "false"
+    }
+]
 
-product.apply_discount(10)
 
-print(product.get_final_price())
+@app.get("/")
+def home():
+    return {"message": "Welcome to my Task Manager API!"}
+
+
+@app.get("/tasks")
+def get_tasks():
+    return tasks
+
+@app.get("/tasks/{task_id}")
+def get_task(task_id: int):
+   for task in tasks:
+       if task ["id"] == task_id:  # Find the task with the matching ID
+            return task # Return it
+   return {"error": "Task not found"}
+
+@app.post("/tasks")
+def create_task(task: TaskCreate):
+    new_task = {
+        "id": len(tasks) + 1,
+        "title": task.title,
+        "completed": task.completed
+    }
+
+    tasks.append(new_task)
+
+    return new_task
